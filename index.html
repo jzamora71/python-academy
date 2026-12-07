@@ -84,9 +84,41 @@ nav a:hover { color: var(--blue); }
 .hero {
     text-align: center;
     padding: 95px 20px;
-    background: radial-gradient(
-        ellipse at top, #173760, #081225 70%
-    );
+    background: #050914;
+    border-bottom: 5px solid var(--neo-yellow);
+}
+
+.hero .tag { color: var(--neo-yellow); }
+
+.hero h1 { color: #f5f5f5; }
+
+.hero h1 span { color: var(--neo-yellow); }
+
+.hero .stats strong { color: var(--neo-yellow); }
+
+.hero .stats small { color: #d6d6d6; }
+
+.hero .btn:not(.btn-outline) {
+    background: var(--neo-yellow);
+    box-shadow: 5px 5px 0 #f5f5f5;
+}
+
+.hero .btn:not(.btn-outline):hover {
+    background: #f5f5f5;
+    box-shadow: 7px 7px 0 var(--neo-yellow);
+}
+
+.hero .btn-outline {
+    color: #f5f5f5;
+    background: var(--neo-ink);
+    border-color: var(--neo-yellow);
+    box-shadow: 5px 5px 0 var(--neo-yellow);
+}
+
+.hero .btn-outline:hover {
+    color: var(--neo-ink);
+    background: var(--neo-yellow);
+    box-shadow: 7px 7px 0 #f5f5f5;
 }
 
 .tag {
@@ -108,7 +140,7 @@ h1 span { color: var(--blue); }
 .hero p {
     max-width: 720px;
     margin: 20px auto 30px;
-    color: var(--muted);
+    color: #d6d6d6;
     font-size: 19px;
 }
 
