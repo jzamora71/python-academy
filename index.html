@@ -1,0 +1,1371 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Academy | De cero a Junior Developer</title>
+
+<style>
+:root {
+    --bg: #081225;
+    --card: #13233d;
+    --blue: #38bdf8;
+    --white: #eaf2ff;
+    --muted: #a9bdd7;
+    --border: #294260;
+    --green: #86efac;
+    --neo-ink: #050914;
+    --neo-yellow: #facc15;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.organization-logo {
+    display: block;
+    width: 126px;
+    flex: 0 0 auto;
+    background: #fff;
+    border: 3px solid var(--neo-ink);
+    box-shadow: 4px 4px 0 var(--neo-ink);
+}
+
+.organization-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.brand-divider {
+    width: 3px;
+    height: 42px;
+    background: var(--neo-yellow);
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+nav a:hover { color: var(--blue); }
+
+.hero {
+    text-align: center;
+    padding: 95px 20px;
+    background: radial-gradient(
+        ellipse at top, #173760, #081225 70%
+    );
+}
+
+.tag {
+    color: var(--blue);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.15;
+    margin: 18px auto;
+}
+
+h1 span { color: var(--blue); }
+
+.hero p {
+    max-width: 720px;
+    margin: 20px auto 30px;
+    color: var(--muted);
+    font-size: 19px;
+}
+
+.btn {
+    position: relative;
+    display: inline-block;
+    padding: 14px 25px;
+    background: var(--blue);
+    color: var(--neo-ink);
+    border: 3px solid var(--neo-ink);
+    border-radius: 3px;
+    box-shadow: 5px 5px 0 var(--neo-ink);
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+
+.btn:hover {
+    background: var(--neo-yellow);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--neo-ink);
+}
+
+.btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--neo-ink);
+}
+
+.btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 5px;
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+.btn-outline {
+    color: var(--neo-ink);
+    background: #f8fafc;
+    border-color: var(--neo-ink);
+    margin-left: 10px;
+}
+
+.btn-outline:hover { background: var(--neo-yellow); }
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+}
+
+.stats strong {
+    display: block;
+    color: var(--blue);
+    font-size: 30px;
+}
+
+.stats small { color: var(--muted); }
+
+section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 70px 24px;
+}
+
+h2 {
+    font-size: clamp(27px, 4vw, 36px);
+    margin-bottom: 10px;
+}
+
+.desc {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 18px;
+}
+
+.card {
+    min-width: 0;
+    padding: 24px;
+    background: var(--card);
+    color: #111827;
+    border: 3px solid var(--neo-ink);
+    border-radius: 3px;
+    box-shadow: 6px 6px 0 var(--neo-ink);
+    transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.grid > .card:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0 var(--neo-ink);
+}
+
+.grid > .card:nth-child(6n + 1) { background: #fde047; }
+.grid > .card:nth-child(6n + 2) { background: #f9a8d4; }
+.grid > .card:nth-child(6n + 3) { background: #67e8f9; }
+.grid > .card:nth-child(6n + 4) { background: #86efac; }
+.grid > .card:nth-child(6n + 5) { background: #fdba74; }
+.grid > .card:nth-child(6n + 6) { background: #c4b5fd; }
+
+.grid > .card h3 { margin: 12px 0; color: #111827; }
+
+.grid > .card p {
+    color: #243247;
+    font-size: 15px;
+}
+
+.number {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.grid > .card .number {
+    display: inline-block;
+    padding: 4px 7px;
+    color: var(--neo-ink);
+    background: rgba(255, 255, 255, .58);
+    border: 2px solid var(--neo-ink);
+    box-shadow: 2px 2px 0 var(--neo-ink);
+}
+
+.projects {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px;
+}
+
+.project {
+    padding: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #102745, #112b42);
+    border: 1px solid #315579;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.path {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.path-step {
+    background: #08182c;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.path-step strong {
+    color: var(--blue);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.path-step p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.skill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+pre {
+    background: #050c18;
+    color: #8de2a8;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+textarea {
+    width: 100%;
+    min-height: 190px;
+    background: #050c18;
+    color: #8de2a8;
+    padding: 18px;
+    border: 1px solid #315579;
+    border-radius: 10px;
+    font: 16px/1.6 Consolas, monospace;
+    resize: vertical;
+    tab-size: 4;
+}
+
+select {
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 10px 10px 0;
+    font-size: 16px;
+}
+
+#resultado {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+#estado-python { color: var(--muted); }
+
+#salida-python, #resultado-sintaxis {
+    min-height: 75px;
+    overflow-wrap: anywhere;
+}
+
+.note { color: var(--muted); font-size: 14px; }
+.hint { color: #fde68a; margin-top: 15px; }
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.actions .btn-outline { margin: 0; }
+
+.lesson-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.lesson-progress {
+    min-width: min(100%, 230px);
+    padding: 14px 16px;
+    color: var(--neo-ink);
+    background: var(--neo-yellow);
+    border: 3px solid var(--neo-ink);
+    box-shadow: 4px 4px 0 var(--neo-ink);
+    font-weight: 800;
+}
+
+.lesson-progress-track {
+    height: 12px;
+    margin-top: 8px;
+    background: #fff;
+    border: 2px solid var(--neo-ink);
+}
+
+.lesson-progress-fill {
+    width: 0;
+    height: 100%;
+    background: var(--green);
+    transition: width .2s ease;
+}
+
+.lesson-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, .8fr) minmax(0, 2fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.lesson-list, .lesson-panel {
+    background: var(--card);
+    border: 3px solid var(--neo-ink);
+    box-shadow: 6px 6px 0 var(--neo-ink);
+}
+
+.lesson-list { padding: 12px; }
+
+.lesson-list button, .lesson-option {
+    width: 100%;
+    padding: 12px;
+    color: var(--white);
+    background: #0b1729;
+    border: 2px solid #7d91aa;
+    border-radius: 2px;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.lesson-list button + button { margin-top: 8px; }
+
+.lesson-list button[aria-current="step"] {
+    color: var(--neo-ink);
+    background: var(--neo-yellow);
+    border-color: var(--neo-ink);
+    box-shadow: 3px 3px 0 var(--neo-ink);
+    font-weight: 800;
+}
+
+.lesson-list button.is-complete::after {
+    content: " ✓";
+    color: var(--green);
+    font-weight: 900;
+}
+
+.lesson-panel { min-width: 0; padding: clamp(18px, 4vw, 30px); }
+.lesson-kicker { color: var(--blue); font-weight: 800; letter-spacing: .04em; }
+.lesson-panel h3 { margin-top: 8px; font-size: clamp(23px, 3vw, 30px); }
+.lesson-panel h4 { margin: 22px 0 8px; }
+.lesson-objective, .lesson-explanation, .lesson-task, .lesson-challenge {
+    padding: 16px;
+    border: 2px solid var(--neo-ink);
+    box-shadow: 3px 3px 0 var(--neo-ink);
+}
+.lesson-objective { color: var(--neo-ink); background: var(--neo-yellow); }
+.lesson-explanation { background: #e0f2fe; color: #102033; margin-top: 16px; }
+.lesson-task { background: #dcfce7; color: #102033; margin-top: 18px; }
+.lesson-challenge { background: #fce7f3; color: #102033; margin-top: 14px; }
+.lesson-panel pre { margin: 12px 0; border: 2px solid var(--neo-ink); box-shadow: 3px 3px 0 var(--neo-ink); }
+.lesson-quiz { margin-top: 20px; padding: 18px; background: #0b1729; border: 2px solid #7d91aa; }
+.lesson-options { display: grid; gap: 9px; margin-top: 12px; }
+.lesson-option { text-align: left; }
+.lesson-option:hover, .lesson-option:focus-visible { color: var(--neo-ink); background: var(--neo-yellow); border-color: var(--neo-ink); }
+.lesson-feedback { min-height: 28px; margin-top: 12px; font-weight: 800; }
+.lesson-feedback.correct { color: var(--green); }
+.lesson-feedback.incorrect { color: #fca5a5; }
+.lesson-controls { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.lesson-controls .btn-outline { margin-left: 0; }
+
+@media (max-width: 760px) {
+    .lesson-layout { grid-template-columns: 1fr; }
+    .lesson-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .lesson-list button + button { margin-top: 0; }
+}
+
+.error-inspector {
+    display: none;
+    margin-top: 24px;
+    background: #101c32;
+    border: 1px solid #b45353;
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.error-inspector h3 { color: #fca5a5; }
+
+.error-inspector .error-original {
+    color: #fca5a5;
+    font-weight: bold;
+}
+
+.error-inspector .explanation {
+    background: #182d49;
+    border-left: 4px solid var(--blue);
+    border-radius: 5px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.error-inspector .explanation p { margin: 8px 0; }
+
+.error-inspector details {
+    margin-top: 18px;
+}
+
+.error-inspector summary {
+    color: var(--blue);
+    cursor: pointer;
+}
+
+.error-inspector pre {
+    color: #f4c5c5;
+    font-size: 13px;
+    max-height: 300px;
+    overflow: auto;
+}
+
+.feedback-success {
+    color: var(--green);
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding: 35px 20px;
+    color: var(--muted);
+}
+
+@media (max-width: 600px) {
+    header { justify-content: center; text-align: center; }
+    .header-brand { justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .organization-logo { width: 108px; }
+    .brand-divider { height: 32px; }
+    nav a { margin: 0 7px; }
+    .hero { padding: 65px 18px; }
+    .btn-outline { margin: 12px 0 0; }
+    .highlight { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-brand">
+        <a class="organization-logo" href="#inicio" aria-label="JZ Global Consulting, inicio de Python Academy">
+            <img src="assets/jz-global-consulting.png" alt="JZ Global Consulting — Training. Strategy. Growth." width="244" height="141">
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div class="logo">🐍 Python Academy</div>
+    </div>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#niveles">Niveles</a>
+        <a href="#nivel-1">Nivel 1</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#carrera">Carrera</a>
+        <a href="#leccion-gratis">Clase gratis</a>
+        <a href="#laboratorio">Laboratorio</a>
+        <a href="#sintaxis">Sintaxis</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="hero" id="inicio">
+    <div class="tag">Aprende · Practica · Construye</div>
+
+    <h1>
+        De principiante a<br>
+        <span>Junior Developer</span>
+    </h1>
+
+    <p>
+        Aprende Python desde cero, domina la sintaxis,
+        desarrolla proyectos reales y construye las
+        habilidades necesarias para iniciar tu carrera
+        como desarrollador de software.
+    </p>
+
+    <a class="btn" href="#leccion-gratis">
+        Comenzar gratis
+    </a>
+
+    <a class="btn btn-outline" href="#carrera">
+        Mi futuro profesional
+    </a>
+
+    <div class="stats">
+        <div><strong>120</strong><small>Lecciones planificadas</small></div>
+        <div><strong>6</strong><small>Niveles</small></div>
+        <div><strong>20</strong><small>Proyectos prácticos</small></div>
+    </div>
+</div>
+
+<section id="niveles">
+    <h2>Tu ruta de aprendizaje</h2>
+    <p class="desc">
+        Seis niveles progresivos. El Nivel 1 ya ofrece
+        20 lecciones con ejemplos y comprobaciones prácticas.
+    </p>
+
+    <div class="grid">
+        <article class="card">
+            <div class="number">NIVEL 01 · 1–20</div>
+            <h3>Fundamentos de Python</h3>
+            <p>Valores, variables, tipos, operadores, entrada y salida, cadenas y listas.</p>
+        </article>
+
+        <article class="card">
+            <div class="number">NIVEL 02 · 21–40</div>
+            <h3>Lógica y problemas</h3>
+            <p>if, elif, else, bucles, funciones y depuración.</p>
+        </article>
+
+        <article class="card">
+            <div class="number">NIVEL 03 · 41–60</div>
+            <h3>Datos y archivos</h3>
+            <p>Estructuras de datos, diccionarios, archivos, excepciones y pruebas.</p>
+        </article>
+
+        <article class="card">
+            <div class="number">NIVEL 04 · 61–80</div>
+            <h3>Programación aplicada</h3>
+            <p>Clases, bases de datos, Git y GitHub.</p>
+        </article>
+
+        <article class="card">
+            <div class="number">NIVEL 05 · 81–100</div>
+            <h3>Desarrollo web</h3>
+            <p>HTML, CSS, JavaScript, APIs, backend y seguridad.</p>
+        </article>
+
+        <article class="card">
+            <div class="number">NIVEL 06 · 101–120</div>
+            <h3>Junior Developer</h3>
+            <p>Proyectos finales, despliegue, portafolio y entrevistas.</p>
+        </article>
+    </div>
+</section>
+
+<section id="nivel-1" aria-labelledby="nivel-1-titulo">
+    <div class="lesson-intro">
+        <div>
+            <div class="number">RUTA JUNIOR DE PYTHON · NIVEL 1 DE 6</div>
+            <h2 id="nivel-1-titulo">Fundamentos de Python</h2>
+            <p class="desc">Aprende los bloques básicos y comprueba cada idea antes de continuar.</p>
+        </div>
+        <div class="lesson-progress" aria-live="polite">
+            <span id="lesson-progress-label">0 de 20 lecciones completadas</span>
+            <div class="lesson-progress-track" role="progressbar" aria-label="Progreso del Nivel 1" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+                <div class="lesson-progress-fill" id="lesson-progress-fill"></div>
+            </div>
+        </div>
+    </div>
+    <div class="lesson-layout">
+        <nav class="lesson-list" id="lesson-list" aria-label="Lecciones del Nivel 1"></nav>
+        <article class="lesson-panel" id="lesson-view" aria-live="polite"></article>
+    </div>
+</section>
+
+<section id="proyectos">
+    <h2>20 proyectos para practicar</h2>
+
+    <p class="desc">
+        Aplicaciones reales que ayudarán a construir
+        tu portafolio profesional.
+    </p>
+
+    <div class="projects">
+        <div class="project">01 · Calculadora</div>
+        <div class="project">02 · Conversor de unidades</div>
+        <div class="project">03 · Calculadora de nómina</div>
+        <div class="project">04 · Registro de estudiantes</div>
+        <div class="project">05 · Lista de tareas</div>
+        <div class="project">06 · Control de gastos</div>
+        <div class="project">07 · Control de inventario</div>
+        <div class="project">08 · Sistema de ventas</div>
+        <div class="project">09 · Generador de facturas</div>
+        <div class="project">10 · Gestión de empleados</div>
+        <div class="project">11 · Agenda de citas</div>
+        <div class="project">12 · Control de asistencia</div>
+        <div class="project">13 · Evaluador de riesgos</div>
+        <div class="project">14 · Sistema de mantenimiento</div>
+        <div class="project">15 · Reportes y estadísticas</div>
+        <div class="project">16 · Gestión de alquileres</div>
+        <div class="project">17 · Reservas de hotel</div>
+        <div class="project">18 · POS para carnicería</div>
+        <div class="project">19 · Aplicación con API</div>
+        <div class="project">20 · Sistema empresarial</div>
+    </div>
+</section>
+
+<section id="carrera">
+    <div class="highlight">
+        <div class="tag">Tu objetivo profesional</div>
+        <h2>Tu camino al primer empleo como desarrollador</h2>
+
+        <p class="desc">
+            Python Academy busca prepararte para solicitar
+            puestos de Junior Python Developer y Junior
+            Software Developer mediante práctica real.
+        </p>
+
+        <div class="path">
+            <div class="path-step">
+                <strong>01 · Comprender</strong>
+                <p>Aprender sintaxis, lógica y fundamentos.</p>
+            </div>
+            <div class="path-step">
+                <strong>02 · Practicar</strong>
+                <p>Escribir código, corregir errores y resolver problemas.</p>
+            </div>
+            <div class="path-step">
+                <strong>03 · Construir</strong>
+                <p>Desarrollar aplicaciones, usar Git y documentar proyectos.</p>
+            </div>
+            <div class="path-step">
+                <strong>04 · Demostrar</strong>
+                <p>Presentar portafolio y superar evaluaciones técnicas.</p>
+            </div>
+        </div>
+
+        <h3>Habilidades profesionales</h3>
+
+        <div class="skills">
+            <div class="skill">✓ Sintaxis y lógica de Python</div>
+            <div class="skill">✓ Funciones y programación orientada a objetos</div>
+            <div class="skill">✓ HTML, CSS y JavaScript</div>
+            <div class="skill">✓ Bases de datos y APIs</div>
+            <div class="skill">✓ Git y GitHub</div>
+            <div class="skill">✓ Depuración y pruebas</div>
+            <div class="skill">✓ Proyectos de portafolio</div>
+            <div class="skill">✓ Entrevistas técnicas</div>
+        </div>
+
+        <h3>Evaluación final</h3>
+        <p>
+            El estudiante deberá diseñar, programar,
+            probar y explicar una aplicación de forma independiente.
+        </p>
+
+        <p class="note">
+            El programa está en desarrollo y no garantiza contratación.
+        </p>
+    </div>
+</section>
+
+<section id="leccion-gratis">
+    <h2>Prueba tu primera lección</h2>
+    <p class="desc">Sin registro. Comprende tu primera condición.</p>
+
+    <div class="highlight">
+        <div class="number">LECCIÓN DEMOSTRATIVA</div>
+        <h3>Tu primera condición en Python</h3>
+
+        <pre><code>edad = 20
+
+if edad >= 18:
+    print("Mayor de edad")
+else:
+    print("Menor de edad")</code></pre>
+
+        <p>¿Qué mensaje mostrará Python?</p>
+
+        <select id="respuesta">
+            <option value="">Selecciona una respuesta</option>
+            <option value="a">Mayor de edad</option>
+            <option value="b">Menor de edad</option>
+            <option value="c">Error</option>
+        </select>
+
+        <button class="btn" onclick="comprobar()">
+            Comprobar
+        </button>
+
+        <p id="resultado" aria-live="polite"></p>
+    </div>
+</section>
+
+<section id="laboratorio">
+    <h2>🐍 Laboratorio de Python</h2>
+
+    <p class="desc">
+        Escribe Python real. Si aparece un error,
+        aprende a interpretarlo en inglés y español.
+    </p>
+
+    <div class="highlight">
+        <div class="number">LABORATORIO INTERACTIVO</div>
+        <h3>Escribe y ejecuta Python</h3>
+
+        <p>
+            Practica variables, cálculos y condiciones.
+            Si cometes un error, utiliza nuestro
+            Inspector Bilingüe.
+        </p>
+
+        <textarea id="codigo-python"
+                  spellcheck="false"
+                  aria-label="Editor de Python">nombre = "Juan"
+print("Hola", nombre)
+
+numero1 = 10
+numero2 = 5
+
+print(numero1 + numero2)</textarea>
+
+        <p id="estado-python">Preparando Python...</p>
+
+        <button class="btn"
+                id="ejecutar-python"
+                onclick="ejecutarPython()"
+                disabled>
+            ▶ Ejecutar Python
+        </button>
+
+        <h3>Resultado:</h3>
+
+        <pre id="salida-python"
+             aria-live="polite">Esperando ejecución...</pre>
+
+        <div id="inspector-python"
+             class="error-inspector"
+             aria-live="polite">
+
+            <h3>🔎 Inspector Bilingüe de Errores</h3>
+
+            <p id="error-ubicacion"></p>
+
+            <p class="error-original" id="error-ingles"></p>
+
+            <div class="explanation">
+                <strong>🇪🇸 Explicación en español</strong>
+                <p id="error-espanol"></p>
+
+                <strong>¿Por qué ocurrió?</strong>
+                <p id="error-causa"></p>
+            </div>
+
+            <button class="btn btn-outline"
+                    onclick="mostrarPistaError()">
+                💡 Ver pista
+            </button>
+
+            <p class="hint" id="error-pista"></p>
+
+            <details>
+                <summary>
+                    Ver mensaje técnico completo en inglés
+                </summary>
+                <pre id="error-tecnico"></pre>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section id="sintaxis">
+    <h2>🧩 Laboratorio de Sintaxis</h2>
+
+    <p class="desc">
+        Identifica errores, corrígelos y demuestra
+        que tu solución funciona.
+    </p>
+
+    <div class="highlight">
+        <div class="number">PRÁCTICA 01 · NIVEL PRINCIPIANTE</div>
+
+        <h3>Repara un programa</h3>
+
+        <p>
+            Un programa debe mostrar
+            <strong>Mayor de edad</strong>
+            cuando la edad vale 20.
+        </p>
+
+        <p>
+            Corrige los errores y presiona
+            <strong>Evaluar mi solución</strong>.
+        </p>
+
+        <textarea id="codigo-sintaxis"
+                  spellcheck="false"
+                  aria-label="Código del ejercicio de sintaxis">edad = 20
+
+if edad >= 18
+print("Mayor de edad")</textarea>
+
+        <div class="actions">
+            <button class="btn"
+                    id="evaluar-sintaxis"
+                    onclick="evaluarSintaxis()"
+                    disabled>
+                ✓ Evaluar mi solución
+            </button>
+
+            <button class="btn btn-outline"
+                    onclick="mostrarPistaSintaxis()">
+                Ver pista
+            </button>
+
+            <button class="btn btn-outline"
+                    onclick="reiniciarSintaxis()">
+                Reiniciar
+            </button>
+        </div>
+
+        <p id="pista-sintaxis"
+           class="hint"
+           aria-live="polite"></p>
+
+        <h3>Evaluación:</h3>
+
+        <pre id="resultado-sintaxis"
+             aria-live="polite">Corrige el programa para comenzar.</pre>
+
+        <div id="inspector-sintaxis"
+             class="error-inspector"
+             aria-live="polite">
+
+            <h3>🔎 Explicación del error</h3>
+            <p id="sintaxis-ubicacion"></p>
+            <p id="sintaxis-ingles" class="error-original"></p>
+
+            <div class="explanation">
+                <strong>🇪🇸 Significado</strong>
+                <p id="sintaxis-espanol"></p>
+
+                <strong>¿Por qué ocurrió?</strong>
+                <p id="sintaxis-causa"></p>
+            </div>
+
+            <details>
+                <summary>Ver error técnico completo</summary>
+                <pre id="sintaxis-tecnico"></pre>
+            </details>
+        </div>
+
+        <p class="note">
+            Esta práctica inicial verifica la ejecución
+            y la salida esperada. No sustituye
+            las evaluaciones profesionales con
+            múltiples casos de prueba.
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <strong>Python Academy</strong>
+    <p>
+        Aprende Python. Construye proyectos reales.
+        Prepárate para tu carrera como desarrollador.
+    </p>
+    <small>Plataforma educativa en desarrollo</small>
+</footer>
+
+<script>
+function comprobar() {
+    const respuesta =
+        document.getElementById("respuesta").value;
+
+    const resultado =
+        document.getElementById("resultado");
+
+    if (respuesta === "a") {
+        resultado.textContent =
+            "¡Correcto! 20 es mayor o igual que 18.";
+    } else if (respuesta === "") {
+        resultado.textContent =
+            "Selecciona una respuesta primero.";
+    } else {
+        resultado.textContent =
+            "Intenta nuevamente. Observa el operador >=.";
+    }
+}
+
+function mostrarPistaSintaxis() {
+    document.getElementById("pista-sintaxis").textContent =
+        "Revisa los dos puntos al final del if " +
+        "y los cuatro espacios antes de print().";
+}
+
+function reiniciarSintaxis() {
+    document.getElementById("codigo-sintaxis").value =
+        'edad = 20\n\nif edad >= 18\nprint("Mayor de edad")';
+
+    document.getElementById("resultado-sintaxis").textContent =
+        "Corrige el programa para comenzar.";
+
+    document.getElementById("pista-sintaxis").textContent = "";
+
+    document.getElementById("inspector-sintaxis").style.display =
+        "none";
+}
+</script>
+
+<script src="nivel1.js"></script>
+<script src="nivel2.js"></script>
+<script src="niveles.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+
+<script>
+let motorPython = null;
+let pistaActual = "";
+
+async function iniciarPython() {
+    const estado =
+        document.getElementById("estado-python");
+
+    try {
+        motorPython = await loadPyodide();
+
+        estado.textContent = "✅ Python listo para ejecutar.";
+        estado.style.color = "#86efac";
+
+        document.getElementById("ejecutar-python").disabled = false;
+        document.getElementById("evaluar-sintaxis").disabled = false;
+
+    } catch (error) {
+        estado.textContent =
+            "No se pudo cargar Python. Comprueba Internet.";
+    }
+}
+
+async function ejecutarCodigo(codigo) {
+    let mensajes = [];
+
+    motorPython.setStdout({
+        batched: texto => mensajes.push(texto)
+    });
+
+    const espacio = motorPython.globals.get("dict")();
+
+    try {
+        await motorPython.runPythonAsync(codigo, {
+            globals: espacio
+        });
+
+        return mensajes.join("\n");
+    } finally {
+        espacio.destroy();
+    }
+}
+
+// INSPECTOR BILINGÜE
+function analizarError(error, codigo) {
+    const mensaje = String(error);
+    const lineas = codigo.split("\n");
+
+    // Busca la última línea indicada por Python.
+    const coincidencias = [
+        ...mensaje.matchAll(/File "[^"]+", line (\d+)/g)
+    ];
+
+    const numeroLinea = coincidencias.length
+        ? Number(coincidencias[coincidencias.length - 1][1])
+        : null;
+
+    const linea = numeroLinea
+        ? (lineas[numeroLinea - 1] || "")
+        : "";
+
+    const tipos = [
+        "IndentationError",
+        "TabError",
+        "SyntaxError",
+        "NameError",
+        "TypeError",
+        "ValueError",
+        "ZeroDivisionError",
+        "IndexError",
+        "KeyError",
+        "AttributeError"
+    ];
+
+    const tipo = tipos.find(
+        nombre => mensaje.includes(nombre + ":")
+    ) || "PythonError";
+
+    const detalle =
+        mensaje.split("\n").find(
+            texto => texto.trim().startsWith(tipo + ":")
+        ) || tipo;
+
+    let espanol =
+        "Python encontró un problema al ejecutar el código.";
+
+    let causa =
+        "Revisa la línea indicada y el mensaje original en inglés.";
+
+    let pista =
+        "Lee el mensaje y comprueba los nombres, " +
+        "símbolos y valores utilizados.";
+
+    if (tipo === "SyntaxError") {
+        espanol =
+            "Error de sintaxis: una instrucción no respeta " +
+            "las reglas de escritura de Python.";
+
+        causa =
+            "Puede faltar un símbolo, existir una palabra " +
+            "reservada mal utilizada o haber una instrucción incompleta.";
+
+        pista =
+            "Revisa los dos puntos (:), las comillas, " +
+            "los paréntesis y los nombres de variables.";
+
+        if (/^\s*raise\s*=/.test(linea)) {
+            causa =
+                "Estás utilizando 'raise' como nombre de variable. " +
+                "'raise' es una palabra reservada de Python.";
+
+            pista =
+                "Sustituye 'raise' por un nombre permitido, " +
+                "como 'salary_increase', en todas las líneas " +
+                "donde utilizaste esa variable.";
+        }
+
+        if (detalle.includes("expected ':'")) {
+            causa =
+                "Python esperaba dos puntos al terminar " +
+                "una instrucción que introduce un bloque.";
+
+            pista =
+                "Comprueba si falta ':' al final de la " +
+                "línea que contiene if, elif, else, for o while.";
+        }
+    }
+
+    if (tipo === "IndentationError" || tipo === "TabError") {
+        espanol =
+            "Error de indentación: los espacios o tabulaciones " +
+            "no forman la estructura que Python espera.";
+
+        causa =
+            "Puede faltar la sangría dentro de un bloque " +
+            "o haber una mezcla de espacios y tabulaciones.";
+
+        pista =
+            "Revisa la alineación. Como regla de estilo, " +
+            "utiliza cuatro espacios por nivel de bloque.";
+    }
+
+    if (tipo === "NameError") {
+        espanol =
+            "Error de nombre: Python no reconoce un nombre " +
+            "utilizado en el programa.";
+
+        causa =
+            "La variable podría no estar definida o " +
+            "podría existir un error al escribir su nombre.";
+
+        pista =
+            "Compara las letras del nombre utilizado " +
+            "con las de la variable declarada.";
+    }
+
+    if (tipo === "TypeError") {
+        espanol =
+            "Error de tipo: la operación no es válida " +
+            "para los tipos de datos recibidos.";
+
+        causa =
+            "Por ejemplo, podrías estar intentando " +
+            "sumar directamente texto y números.";
+
+        pista =
+            "Comprueba si los valores son números, texto " +
+            "u otros tipos y si la operación los admite.";
+    }
+
+    if (tipo === "ValueError") {
+        espanol =
+            "Error de valor: una operación recibió " +
+            "un valor que no puede aceptar.";
+
+        causa =
+            "Por ejemplo, intentar convertir a número " +
+            "un texto que no representa un número válido.";
+
+        pista =
+            "Comprueba el contenido del valor antes " +
+            "de convertirlo o procesarlo.";
+    }
+
+    if (tipo === "ZeroDivisionError") {
+        espanol =
+            "Error de división entre cero.";
+
+        causa =
+            "El programa intentó dividir un número entre cero.";
+
+        pista =
+            "Comprueba que el divisor sea diferente de cero " +
+            "antes de realizar la división.";
+    }
+
+    if (tipo === "IndexError") {
+        espanol =
+            "Error de índice: se intentó acceder a una " +
+            "posición inexistente de una secuencia.";
+
+        pista =
+            "Comprueba la longitud de la lista " +
+            "y la posición que estás utilizando.";
+    }
+
+    if (tipo === "KeyError") {
+        espanol =
+            "Error de clave: la clave solicitada " +
+            "no existe en el diccionario.";
+
+        pista =
+            "Comprueba el nombre de la clave " +
+            "antes de acceder a su valor.";
+    }
+
+    if (tipo === "AttributeError") {
+        espanol =
+            "Error de atributo: el objeto no tiene " +
+            "el atributo o método solicitado.";
+
+        pista =
+            "Revisa el tipo de objeto y cómo se escribe " +
+            "el nombre del método o atributo.";
+    }
+
+    return {
+        tipo,
+        detalle,
+        numeroLinea,
+        linea,
+        espanol,
+        causa,
+        pista,
+        mensaje
+    };
+}
+
+function mostrarInspector(error, codigo, prefijo) {
+    const datos = analizarError(error, codigo);
+
+    const inspector =
+        document.getElementById(
+            prefijo === "error" ? "inspector-python" : "inspector-sintaxis"
+        );
+
+    const ubicacion =
+        document.getElementById(
+            prefijo === "error" ? "error-ubicacion" : "sintaxis-ubicacion"
+        );
+
+    ubicacion.textContent = datos.numeroLinea
+        ? "📍 Línea detectada: " + datos.numeroLinea +
+          (datos.linea ? "\nCódigo: " + datos.linea.trim() : "")
+        : "📍 No se pudo determinar una línea específica.";
+
+    ubicacion.style.whiteSpace = "pre-wrap";
+
+    document.getElementById(
+        prefijo === "error" ? "error-ingles" : "sintaxis-ingles"
+    ).textContent = "English: " + datos.detalle;
+
+    document.getElementById(
+        prefijo === "error" ? "error-espanol" : "sintaxis-espanol"
+    ).textContent = datos.espanol;
+
+    document.getElementById(
+        prefijo === "error" ? "error-causa" : "sintaxis-causa"
+    ).textContent = datos.causa;
+
+    document.getElementById(
+        prefijo === "error" ? "error-tecnico" : "sintaxis-tecnico"
+    ).textContent = datos.mensaje;
+
+    if (prefijo === "error") {
+        pistaActual = datos.pista;
+
+        document.getElementById("error-pista").textContent = "";
+    }
+
+    inspector.style.display = "block";
+}
+
+function mostrarPistaError() {
+    document.getElementById("error-pista").textContent =
+        pistaActual;
+}
+
+async function ejecutarPython() {
+    if (!motorPython) return;
+
+    const boton =
+        document.getElementById("ejecutar-python");
+
+    const salida =
+        document.getElementById("salida-python");
+
+    const inspector =
+        document.getElementById("inspector-python");
+
+    const codigo =
+        document.getElementById("codigo-python").value;
+
+    boton.disabled = true;
+    inspector.style.display = "none";
+    salida.textContent = "Ejecutando...";
+
+    try {
+        const resultado = await ejecutarCodigo(codigo);
+
+        salida.textContent =
+            resultado || "Programa ejecutado sin salida.";
+
+    } catch (error) {
+        salida.textContent =
+            "❌ Python encontró un error. " +
+            "Consulta el Inspector Bilingüe debajo.";
+
+        mostrarInspector(error, codigo, "error");
+
+    } finally {
+        boton.disabled = false;
+    }
+}
+
+async function evaluarSintaxis() {
+    if (!motorPython) return;
+
+    const boton =
+        document.getElementById("evaluar-sintaxis");
+
+    const salida =
+        document.getElementById("resultado-sintaxis");
+
+    const codigo =
+        document.getElementById("codigo-sintaxis").value;
+
+    document.getElementById("inspector-sintaxis").style.display =
+        "none";
+
+    boton.disabled = true;
+    salida.textContent = "Evaluando...";
+
+    try {
+        const resultado = await ejecutarCodigo(codigo);
+
+        if (resultado.trim() === "Mayor de edad") {
+            salida.textContent =
+                "✅ ¡Práctica superada!\n\n" +
+                "El programa mostró el resultado esperado.";
+        } else {
+            salida.textContent =
+                "El programa funciona, pero no mostró " +
+                "el resultado esperado.\n\n" +
+                "Esperado: Mayor de edad\n" +
+                "Obtenido: " + (resultado || "(sin salida)");
+        }
+
+    } catch (error) {
+        salida.textContent =
+            "❌ Todavía hay algo que corregir. " +
+            "Revisa la explicación bilingüe.";
+
+        mostrarInspector(error, codigo, "sintaxis");
+
+    } finally {
+        boton.disabled = false;
+    }
+}
+
+iniciarPython();
+</script>
+
+</body>
+</html>
